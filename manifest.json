@@ -1,0 +1,9 @@
+{
+	"id": "tap-preview",
+	"name": "Tap Preview",
+	"version": "0.1.0",
+	"minAppVersion": "1.12.3",
+	"description": "On mobile, tap a note link in Reading view to preview the note in a popup instead of opening it.",
+	"author": "",
+	"isDesktopOnly": false
+}
