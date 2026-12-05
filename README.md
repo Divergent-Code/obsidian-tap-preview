@@ -1,18 +1,53 @@
-# Tap Preview
+<h1 align="center">Tap Preview</h1>
 
-An Obsidian plugin for mobile. Tapping a link to another note in Reading view
-shows that note in a popup, with buttons to open it, instead of opening it
-straight away.
+<p align="center">
+  <b>Peek before you jump.</b><br>
+  On Obsidian mobile, tap a note link to preview the note in a popup,
+  instead of opening it straight away.
+</p>
 
-**Status:** version 1 works. Tested on a real Android device and in
-Obsidian's mobile mode on desktop. Not tested on iOS. Not in Obsidian's
-community plugin list yet. Install with BRAT or by hand.
+<p align="center">
+  <a href="https://github.com/Divergent-Code/obsidian-tap-preview/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Divergent-Code/obsidian-tap-preview"></a>
+  <a href="https://github.com/Divergent-Code/obsidian-tap-preview/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Divergent-Code/obsidian-tap-preview/total"></a>
+  <a href="LICENSE"><img alt="License: 0BSD" src="https://img.shields.io/github/license/Divergent-Code/obsidian-tap-preview"></a>
+  <img alt="Minimum Obsidian version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDivergent-Code%2Fobsidian-tap-preview%2Fmain%2Fmanifest.json&query=%24.minAppVersion&prefix=%E2%89%A5%20&label=Obsidian&color=7C3AED&logo=obsidian&logoColor=white">
+</p>
 
-- Works in Reading view only. Live Preview and Source mode are left as they
-  are.
-- A tap on a note link inside the popup closes it and opens that note.
-- Turn it off under **Settings → Tap Preview**, or with the command
+---
+
+## What it does
+
+- **Tap a link, see the note.** Tapping a link to another note in Reading view
+  opens a popup showing that note.
+- **Then decide.** The popup has three buttons: **Open note**, **Open in new
+  tab** and **Close**.
+- **Heading links land in the right place.** A link to `Note#Heading` scrolls
+  the popup to that heading.
+- **Easy to turn off.** Use **Settings → Tap Preview**, or the command
   **Tap Preview: Turn link previews on or off**.
+
+## What each tap does
+
+| You tap | What happens |
+|---|---|
+| A note link in Reading view | Preview popup |
+| A link to a heading | Popup, scrolled to that heading |
+| A link with a display name | Popup for the linked note |
+| A note link inside the popup | The popup closes and that note opens |
+| A link to a note that doesn't exist yet | Obsidian's usual behaviour: it creates the note |
+| A web link or an embed | Obsidian's usual behaviour |
+| Any link in Live Preview or Source mode | Obsidian's usual behaviour |
+| Any link on desktop | Obsidian's usual behaviour |
+
+## Status
+
+Version 1 works.
+
+- **Tested:** on a real Android device, and in Obsidian's mobile mode on
+  desktop.
+- **Not tested:** iOS.
+- **Not in Obsidian's community plugin list yet.** Install with BRAT or by
+  hand.
 
 ## Install
 
@@ -26,8 +61,8 @@ in the community list yet.
 
 **By hand.**
 
-1. From the latest release, download `main.js`, `manifest.json` and
-   `styles.css`.
+1. From the [latest release](https://github.com/Divergent-Code/obsidian-tap-preview/releases/latest),
+   download `main.js`, `manifest.json` and `styles.css`.
 2. Put them in your vault's `.obsidian/plugins/tap-preview/` folder.
 3. Turn on Tap Preview under Community plugins.
 
@@ -37,10 +72,16 @@ Obsidian's core Page Preview only works by hovering a mouse over a link, and a
 touchscreen can't hover. No community plugin was found that previews linked
 notes on tap.
 
-## Develop
+## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull
-request.
+Issues and pull requests are welcome. AI-assisted code is welcome too;
+autonomous agents are not. See [CONTRIBUTING.md](CONTRIBUTING.md) before you
+start.
+
+<details>
+<summary><b>Develop</b></summary>
+
+<br>
 
 Install the locked dependencies:
 
@@ -60,7 +101,12 @@ Rebuild on every save while working:
 npm run dev
 ```
 
-## Test
+</details>
+
+<details>
+<summary><b>Test</b></summary>
+
+<br>
 
 Open `test-vault/` as a vault in Obsidian, then follow `Start here.md`.
 
@@ -72,3 +118,9 @@ app.emulateMobile(true)
 ```
 
 Run it with `false` to switch back.
+
+</details>
+
+## License
+
+[0BSD](LICENSE). Use it however you like.
