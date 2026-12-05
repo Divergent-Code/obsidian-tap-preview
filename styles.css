@@ -1,8 +1,14 @@
-/*
+/* Tap Preview popup. */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* The note body scrolls inside the popup, so the buttons below it stay
+   on screen however long the note is. */
+.tap-preview-modal .tap-preview-body {
+	max-height: 60vh;
+	overflow-y: auto;
+	padding-right: var(--size-4-2);
+}
 
-If your plugin does not need CSS, delete this file.
-
-*/
+.tap-preview-modal .modal-button-container {
+	margin-top: var(--size-4-3);
+	flex-wrap: wrap;
+}

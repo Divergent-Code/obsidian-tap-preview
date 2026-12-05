@@ -1,4 +1,4 @@
-import { App, Platform, parseLinktext } from 'obsidian';
+import { App, Platform, TFile, parseLinktext } from 'obsidian';
 
 /** A tapped link that this plugin should handle instead of Obsidian. */
 export interface CaughtLink {
@@ -6,6 +6,10 @@ export interface CaughtLink {
 	linktext: string;
 	/** Path of the note the link was tapped in, used to resolve it. */
 	sourcePath: string;
+	/** The note the link points to. */
+	file: TFile;
+	/** The part after the note name, e.g. `#Second heading`, or `''`. */
+	subpath: string;
 }
 
 /**
@@ -37,9 +41,10 @@ export function findPreviewableLink(
 	if (!linktext) return null;
 
 	const sourcePath = app.workspace.getActiveFile()?.path ?? '';
-	const { path } = parseLinktext(linktext);
+	const { path, subpath } = parseLinktext(linktext);
 	// Double-check against the vault in case the unresolved marker is missing.
-	if (!app.metadataCache.getFirstLinkpathDest(path, sourcePath)) return null;
+	const file = app.metadataCache.getFirstLinkpathDest(path, sourcePath);
+	if (!file) return null;
 
-	return { linktext, sourcePath };
+	return { linktext, sourcePath, file, subpath };
 }

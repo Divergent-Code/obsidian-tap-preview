@@ -1,4 +1,5 @@
-import { Notice, Plugin } from 'obsidian';
+import { Plugin } from 'obsidian';
+import { PreviewModal } from './PreviewModal';
 import { findPreviewableLink } from './tapInterceptor';
 
 /**
@@ -23,8 +24,6 @@ export default class TapPreviewPlugin extends Plugin {
 
 		evt.preventDefault();
 		evt.stopImmediatePropagation();
-
-		// Phase 2 spike: this message stands in for the popup added in Phase 3.
-		new Notice(`Tap Preview caught: ${caught.linktext}`);
+		new PreviewModal(this.app, caught).open();
 	}
 }
