@@ -26,5 +26,6 @@ data.json
 test-vault/.obsidian/plugins/tap-preview/
 test-vault/.obsidian/workspace*.json
 test-vault/.obsidian/graph.json
+test-vault/.obsidian/appearance.json
 test-vault/.obsidian/core-plugins*.json
 test-vault/.trash/
