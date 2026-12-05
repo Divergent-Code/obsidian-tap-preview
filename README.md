@@ -4,11 +4,14 @@ An Obsidian plugin for mobile. Tapping a link to another note in Reading view
 shows that note in a popup, with buttons to open it, instead of opening it
 straight away.
 
-**Status:** in development, 3 of 4 phases done. The preview popup works in
-Obsidian's mobile mode on desktop. It hasn't been tested on a real phone yet,
-and there's no on/off setting yet.
+**Status:** version 1 works. Tested on a real Android device and in
+Obsidian's mobile mode on desktop. Not tested on iOS. Not published.
 
-A tap on a note link inside the popup closes it and opens that note.
+- Works in Reading view only. Live Preview and Source mode are left as they
+  are.
+- A tap on a note link inside the popup closes it and opens that note.
+- Turn it off under **Settings → Tap Preview**, or with the command
+  **Tap Preview: Turn link previews on or off**.
 
 ## Why
 

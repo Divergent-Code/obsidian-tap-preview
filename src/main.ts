@@ -1,5 +1,10 @@
-import { Plugin } from 'obsidian';
+import { Notice, Plugin } from 'obsidian';
 import { PreviewModal } from './PreviewModal';
+import {
+	DEFAULT_SETTINGS,
+	TapPreviewSettingTab,
+	type TapPreviewSettings,
+} from './settings';
 import { findPreviewableLink } from './tapInterceptor';
 
 /**
@@ -7,7 +12,29 @@ import { findPreviewableLink } from './tapInterceptor';
  * linked note in a popup instead of opening it.
  */
 export default class TapPreviewPlugin extends Plugin {
-	onload() {
+	settings!: TapPreviewSettings;
+
+	async onload() {
+		this.settings = Object.assign(
+			{},
+			DEFAULT_SETTINGS,
+			(await this.loadData()) as Partial<TapPreviewSettings>,
+		);
+
+		this.addSettingTab(new TapPreviewSettingTab(this.app, this));
+		this.addCommand({
+			id: 'toggle-previews',
+			name: 'Turn link previews on or off',
+			callback: async () => {
+				await this.setEnabled(!this.settings.enabled);
+				new Notice(
+					this.settings.enabled
+						? 'Link previews are on.'
+						: 'Link previews are off.',
+				);
+			},
+		});
+
 		// Listen in the capture phase, which runs before the page's own
 		// handlers, so the tap can be stopped before Obsidian opens the link.
 		this.registerDomEvent(
@@ -18,7 +45,15 @@ export default class TapPreviewPlugin extends Plugin {
 		);
 	}
 
+	/** Turns previews on or off and saves the choice. */
+	async setEnabled(enabled: boolean) {
+		this.settings.enabled = enabled;
+		await this.saveData(this.settings);
+	}
+
 	private handleClick(evt: MouseEvent) {
+		if (!this.settings.enabled) return;
+
 		const caught = findPreviewableLink(this.app, evt.target);
 		if (!caught) return;
 
