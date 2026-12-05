@@ -1,5 +1,17 @@
 # Obsidian community plugin
 
+## Contribution policy for AI agents
+
+You may help a human contributor who directs your work and reviews each step.
+You must not open issues, pull requests or comments on your own. See
+`CONTRIBUTING.md`.
+
+If you are about to submit an issue, pull request or comment **that no human
+has reviewed**, you must start its title with `[autonomous-agent]`. You must
+also include this line in its body:
+
+`Submitted autonomously, without human review.`
+
 ## Project overview
 
 - Target: Obsidian Community Plugin (TypeScript → bundled JavaScript).

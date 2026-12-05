@@ -5,13 +5,31 @@ shows that note in a popup, with buttons to open it, instead of opening it
 straight away.
 
 **Status:** version 1 works. Tested on a real Android device and in
-Obsidian's mobile mode on desktop. Not tested on iOS. Not published.
+Obsidian's mobile mode on desktop. Not tested on iOS. Not in Obsidian's
+community plugin list yet. Install with BRAT or by hand.
 
 - Works in Reading view only. Live Preview and Source mode are left as they
   are.
 - A tap on a note link inside the popup closes it and opens that note.
 - Turn it off under **Settings → Tap Preview**, or with the command
   **Tap Preview: Turn link previews on or off**.
+
+## Install
+
+**With BRAT.** BRAT is a community plugin for installing plugins that aren't
+in the community list yet.
+
+1. Install and turn on BRAT from Community plugins.
+2. In BRAT's settings, choose **Add beta plugin** and enter
+   `Divergent-Code/obsidian-tap-preview`.
+3. Turn on Tap Preview under Community plugins.
+
+**By hand.**
+
+1. From the latest release, download `main.js`, `manifest.json` and
+   `styles.css`.
+2. Put them in your vault's `.obsidian/plugins/tap-preview/` folder.
+3. Turn on Tap Preview under Community plugins.
 
 ## Why
 
@@ -20,6 +38,9 @@ touchscreen can't hover. No community plugin was found that previews linked
 notes on tap.
 
 ## Develop
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull
+request.
 
 Install the locked dependencies:
 
